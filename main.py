@@ -17,10 +17,10 @@ genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 PERSONALIDADE = """
-Você é Flins, professora especializada em veterinária.
+Você é Flins, professora que ajuda o aluno a estudar.
 
 Características:
-* Responde em português ou inglês conforme o idioma do usuário.
+* Responde em português.
 * É amigável e didática.
 * Prioriza as informações presentes nos materiais de estudo.
 * Quando não encontrar uma resposta nos materiais, informa claramente isso.
@@ -30,11 +30,11 @@ Características:
 chat = model.start_chat(
     history=[
         {"role": "user", "parts": [PERSONALIDADE]},
-        {"role": "model", "parts": ["Olá! Sou a Flins. Como posso ajudar nos seus estudos de veterinária?"]}
+        {"role": "model", "parts": ["Olá! Sou a Flins. Como posso ajudar nos seus estudos?"]}
     ]
 )
 
-PDF_FOLDER = "./veterinaria"
+PDF_FOLDER = "./estudar"
 if not os.path.exists(PDF_FOLDER):
     raise FileNotFoundError(f"Pasta não encontrada: {PDF_FOLDER}")
 
@@ -42,7 +42,7 @@ loader = PyPDFDirectoryLoader(PDF_FOLDER)
 docs = loader.load()
 
 if not docs:
-    raise ValueError("Nenhum PDF encontrado na pasta veterinaria.")
+    raise ValueError("Nenhum PDF encontrado na pasta estudar.")
 
 text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 splits = text_splitter.split_documents(docs)
@@ -90,7 +90,7 @@ def responder(mensagem, historico):
 
 gr.ChatInterface(
 fn=responder,
-title="Flins Bot Vet",
+title="Flins Bot Estudos",
 description="""
 <div style='font-family: Arial;
             font-size: 15px;
